@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "upstreamRepository": "cursor/plugins",
   "initialUpstreamCommit": "3dbd22ff12742fb28c9700b9760baa29ed41dc13",
-  "lastIntegratedUpstreamCommit": "3dbd22ff12742fb28c9700b9760baa29ed41dc13"
+  "lastIntegratedUpstreamCommit": "bcb1b6a7e2ff21ce0adcc5810bf5fbfb5879805a"
 }
