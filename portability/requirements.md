@@ -4,7 +4,7 @@
 2. Adapt only pstack and Thermos plus necessary shared packaging, validation, and update tooling. Do not install or customize unrelated plugins.
 3. Preserve upstream Cursor behavior and the existing pstack Claude Code package. Preserve each component's license and attribution.
 4. Generate complete Codex, Hermes, and Gemini packages from shared sources. Keep agents, scripts, references, and guides together. Never hand-edit generated files.
-5. Prioritize Codex desktop/CLI on Windows. Validate deterministic generation on Windows, Linux, and macOS. Record live host checks separately and do not claim untested runtime parity.
+5. Prioritize Codex desktop/CLI on Windows. Validate deterministic generation on Windows and Linux; macOS is an optional manual check. Record live host checks separately and do not claim untested runtime parity.
 6. Install both Codex packages at user scope without activating modes automatically or replacing existing preferences, plugins, or instructions.
 7. Use each host's native tools. Only select models and reasoning settings available in that session. Store role preferences outside the repository and package, asking before saving them.
 8. Label fallback sequential/same-model work honestly. Block dependent steps if required evidence is unavailable. Do not claim Cursor cloud or automation features have been ported.
