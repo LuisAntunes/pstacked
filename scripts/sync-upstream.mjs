@@ -90,7 +90,7 @@ function main(root) {
     run(root, "git", ["push", `--force-with-lease=refs/heads/${branch}:${remote || ""}`, "origin", `HEAD:refs/heads/${branch}`]);
     const prs = JSON.parse(gh("pr", "list", "--head", branch, "--base", "main", "--state", "open", "--json", "number,isDraft"));
     const title = `chore: update upstream to ${upstream.slice(0, 12)}`;
-    const body = `Integrates [upstream changes](https://github.com/cursor/plugins/compare/${previous}...${upstream}) and regenerates the pstack and Thermos packages.\n\nSource: ${upstream}\nPackage version: ${release.version}\n\nGenerator and integration tests passed before publication. The Windows/Linux/macOS validation job must also pass. Review before merging; installation refresh is separate.\n`;
+    const body = `Integrates [upstream changes](https://github.com/cursor/plugins/compare/${previous}...${upstream}) and regenerates the pstack and Thermos packages.\n\nSource: ${upstream}\nPackage version: ${release.version}\n\nGenerator and integration tests passed before publication. The Windows/Linux validation job must also pass. Review before merging; installation refresh is separate.\n`;
     bodyFile(body, (file) => prs.length
       ? gh("pr", "edit", String(prs[0].number), "--title", title, "--body-file", file)
       : gh("pr", "create", "--head", branch, "--base", "main", "--draft", "--title", title, "--body-file", file));

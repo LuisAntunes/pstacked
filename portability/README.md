@@ -76,9 +76,9 @@ node scripts/generate-pstack-harness-trees.mjs --check
 node --test scripts/portable-harness.test.mjs scripts/sync-upstream.test.mjs
 ```
 
-Commit generated output with its sources. Preserve executable modes on generated shell/Bun entrypoints. Windows generation reads these from Git's index; Linux/macOS CI verifies them. No new runtime library is required by the portability tooling.
+Commit generated output with its sources. Preserve executable modes on generated shell/Bun entrypoints. Windows generation reads these from Git's index; Linux CI verifies them. No new runtime library is required by the portability tooling.
 
-The **Portable validation** workflow runs package and integration tests on Windows, Linux, and macOS, plus existing upstream validation on Linux. Model-driven checks are separate from deterministic CI; see [compatibility](compatibility.md) for the evidence level.
+The **Portable validation** workflow runs package and integration tests on Windows and Linux, plus existing upstream validation on Linux. macOS is optional: run the workflow manually and tick `macos`. Model-driven checks are separate from deterministic CI; see [compatibility](compatibility.md) for the evidence level.
 
 The **Upstream sync** workflow runs Mondays at 09:00 UTC and on demand. It updates the bot-owned `sync/upstream` branch, regenerates packages, bumps the portable package patch version, and opens one draft PR. Cross-platform checks run explicitly before marking it ready. It never merges main. Source conflicts or changes to upstream scripts and workflows require manual integration. The workflow reports them in an issue and leaves main unchanged. Human commits on the sync branch stop automation rather than being overwritten.
 
